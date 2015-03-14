@@ -19,3 +19,5 @@ If you ever need a script to run neonion, here it is:
 The script should be placed be in the parent folder of `neonion-internal`!
 
 # Documents for testing and uploading
+* German
+* English
