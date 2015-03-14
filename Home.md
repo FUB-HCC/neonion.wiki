@@ -1,3 +1,5 @@
+# Script for running neonion
+
 If you ever need a script to run neonion, here it is:
 
     #!/bin/bash
@@ -14,4 +16,6 @@ If you ever need a script to run neonion, here it is:
     cd ../neonion-internal
     python manage.py runserver 0.0.0.0:8000
 
-The script should beplaced be in the parent folder of `neonion-internal`!
+The script should be placed be in the parent folder of `neonion-internal`!
+
+# Documents for testing and uploading
