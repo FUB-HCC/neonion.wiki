@@ -18,6 +18,13 @@ If you ever need a script to run neonion, here it is:
 
 The script should be placed be in the parent folder of `neonion-internal`!
 
+Run all tests with coverage.py:
+
+    coverage run --omit='*migrations*' --source='.' manage.py test
+    # print report
+    coverage report
+
+
 # Documents for testing and uploading
 * [German](https://www.dropbox.com/s/xxe627erki8qsqn/de.zip?dl=0)
 * [English](https://www.dropbox.com/s/yif08gj6tyzh890/en.zip?dl=0)
