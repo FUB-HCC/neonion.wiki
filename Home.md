@@ -36,6 +36,7 @@ Run all tests with coverage.py:
 The tests are written with [Jasmine](https://github.com/karma-runner/karma-jasmine). Have a look at the [documentation](http://jasmine.github.io/) for Jasmine for more details.
 
 Start the test inside the `neonion-internal` folder with:
+
     $ karma start karma.conf.js
 
 _Versions for karma and jasmine are coming soon._
