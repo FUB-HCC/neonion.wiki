@@ -28,3 +28,14 @@ Run all tests with coverage.py:
 # Documents for testing and uploading
 * [German](https://www.dropbox.com/s/xxe627erki8qsqn/de.zip?dl=0)
 * [English](https://www.dropbox.com/s/yif08gj6tyzh890/en.zip?dl=0)
+
+# Test in AngularJS with Karma and Jasmin
+
+[Karma](http://karma-runner.github.io/0.12/intro/installation.html) is used for executed the tests, that means running the tests in your browser (chrome) and display the results on the command line. For installing Karma you need [node.js](https://nodejs.org/) and the node package manager ([npm](https://www.npmjs.com/package/karma)).
+
+The tests are written with [Jasmine](https://github.com/karma-runner/karma-jasmine). Have a look at the [documentation](http://jasmine.github.io/) for Jasmine for more details.
+
+Start the test inside the `neonion-internal` folder with:
+`$ karma start karma.conf.js`
+
+Versions for karma and jasmine are coming soon.
