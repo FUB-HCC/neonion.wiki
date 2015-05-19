@@ -40,3 +40,5 @@ Start the test inside the `neonion-internal` folder with:
     $ karma start karma.conf.js
 
 _Versions for karma and jasmine are coming soon._
+
+Karma is running with node in versions `0.8.x` or `0.10.x` it is useful to install the node version manager ([nvm](https://github.com/creationix/nvm)) to install multiple versions of node if necessary.
