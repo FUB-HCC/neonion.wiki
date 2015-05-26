@@ -20,7 +20,7 @@ The script should be placed be in the parent folder of `neonion-internal`!
 
 Run all tests with coverage.py:
 
-    coverage run --omit='*migrations*' --source='.' manage.py test
+    coverage run --omit='*migrations*,settings*,wsgi_*' --source='.' manage.py test
     # print report
     coverage report
 
