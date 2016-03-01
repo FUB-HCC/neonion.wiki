@@ -55,7 +55,7 @@ mkdir /var/www &&
 cd /var/www &&
 git clone https://github.molgen.mpg.de/GMPG/neonion.git &&
 cd neonion &&
-pip install -r neonion/requirements.txt &&
+pip install -r requirements.txt &&
 python manage.py migrate &&
 python manage.py loaddata fixtures/* &&
 cd /var/www &&
