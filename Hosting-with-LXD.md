@@ -54,7 +54,8 @@ Clone neonion and [AnnotatorStore](https://github.com/openannotation/annotator-s
 
 ```
 mkdir /var/www &&
-cd /var/www &&
+mkdir /var/www/neonion &&
+cd /var/www/neonion &&
 git clone https://github.molgen.mpg.de/GMPG/neonion.git &&
 cd neonion &&
 pip install -r requirements.txt &&
@@ -70,5 +71,6 @@ cp annotator.cfg.example annotator.cfg
 Install neonion and AnnotatorStore as service
 
 ```
-TODO
+apt-get install -y apache2 libapache2-mod-wsgi &&
+
 ```
