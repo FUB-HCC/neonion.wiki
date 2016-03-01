@@ -9,15 +9,17 @@ apt-get install -y lxd &&
 newgrp lxd &&
 lxd init &&
 systemctl stop lxc-net &&
-systemctl start lxc-net
+systemctl start lxc-net &&
+lxc remote add images images.linuxcontainers.org
 ```
+
 Create a container using a remote image server.
 
 ```
-lxc remote add images images.linuxcontainers.org &&
-lxc launch images:ubuntu/trusty/i386 neonion &&
+lxc init images:ubuntu/trusty/i386 neonion &&
+lxc config set neonion boot.autostart true &&
 lxc config set neonion limits.memory 2GB &&
-lxc restart neonion
+lxc start neonion
 ```
 https://help.ubuntu.com/lts/serverguide/lxc.html#lxc-network
 
