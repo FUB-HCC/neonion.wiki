@@ -56,7 +56,7 @@ Clone neonion and [AnnotatorStore](https://github.com/openannotation/annotator-s
 mkdir /var/www &&
 mkdir /var/www/neonion &&
 cd /var/www/neonion &&
-git clone https://github.molgen.mpg.de/GMPG/neonion.git &&
+git clone https://github.com/FUB-HCC/neonion.git neonion &&
 cd neonion &&
 pip install -r requirements.txt &&
 python manage.py migrate &&
