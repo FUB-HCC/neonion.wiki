@@ -31,9 +31,38 @@ Install system requirements.
 lxc exec neonion -- /bin/bash
 apt-get update &&
 apt-get install -y make build-essential libssl-dev zlib1g-dev libbz2-dev libreadline-dev libsqlite3-dev wget curl llvm libncurses5-dev libncursesw5-dev &&
-apt-get install -y git software-properties-common &&
+apt-get install -y git node software-properties-common &&
+apt-get install -y apache2 libapache2-mod-wsgi &&
 apt-get install -y python2.7-dev python-pip &&
 ln -sf /usr/bin/python2.7 /usr/local/bin/python
+npm -g install yuglify
+```
+
+Setup Apache and install neonion as service.
+
+```
+groupadd www-neonion &&
+adduser www-data www-neonion &&
+chgrp -R www-neonion /var/www &&
+chmod -R 770 /var/www &&
+mkdir /var/www/neonion &&
+git clone https://github.com/FUB-HCC/neonion.git /var/www/neonion/neonion &&
+cd /var/www/neonion/neonion &&
+pip install -r requirements.txt &&
+python manage.py migrate &&
+python manage.py loaddata fixtures/* &&
+rm /etc/apache2/sites-enabled/000-default.conf &&
+touch /etc/apache2/sites-available/neonion.conf &&
+ln -s /etc/apache2/sites-available/neonion.conf /etc/apache2/sites-enabled/ &&
+/etc/init.d/apache2 restart
+```
+
+Install [Annotator Store](https://github.com/openannotation/annotator-store.git) as services.
+```
+git clone https://github.com/openannotation/annotator-store.git /var/www/annotator-store &&
+cd /var/www/annotator-store &&
+pip install -e .[flask] &&
+cp annotator.cfg.example annotator.cfg
 ```
 
 Install Java 8 and ElasticSearch as service according to this [guide](https://www.elastic.co/guide/en/elasticsearch/reference/current/setup-service.html#setup-service).
@@ -48,29 +77,4 @@ apt-get update &&
 apt-get install -y elasticsearch &&
 update-rc.d elasticsearch defaults 95 10 &&
 /etc/init.d/elasticsearch start
-```
-
-Clone neonion and [AnnotatorStore](https://github.com/openannotation/annotator-store.git) from GitHub and prepare them.
-
-```
-mkdir /var/www &&
-mkdir /var/www/neonion &&
-cd /var/www/neonion &&
-git clone https://github.com/FUB-HCC/neonion.git neonion &&
-cd neonion &&
-pip install -r requirements.txt &&
-python manage.py migrate &&
-python manage.py loaddata fixtures/* &&
-cd /var/www &&
-git clone https://github.com/openannotation/annotator-store.git &&
-cd annotator-store &&
-pip install -e .[flask] &&
-cp annotator.cfg.example annotator.cfg
-```
-
-Install neonion and AnnotatorStore as service
-
-```
-apt-get install -y apache2 libapache2-mod-wsgi &&
-
 ```
