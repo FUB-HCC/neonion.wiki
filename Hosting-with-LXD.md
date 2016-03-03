@@ -52,7 +52,7 @@ pip install -r requirements.txt &&
 python manage.py migrate &&
 python manage.py loaddata fixtures/* &&
 rm /etc/apache2/sites-enabled/000-default.conf &&
-touch /etc/apache2/sites-available/neonion.conf &&
+wget https://gist.githubusercontent.com/abreitenfeld/494b6be08698cc1d2f2a/raw/b12dc49f6b39263adc441a85aac303aac5d17c85/neonion.conf -P /etc/apache2/sites-available/neonion.conf
 ln -s /etc/apache2/sites-available/neonion.conf /etc/apache2/sites-enabled/ &&
 /etc/init.d/apache2 restart
 ```
