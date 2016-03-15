@@ -31,10 +31,10 @@ Install system requirements.
 lxc exec neonion -- /bin/bash
 apt-get update &&
 apt-get install -y make build-essential libssl-dev zlib1g-dev libbz2-dev libreadline-dev libsqlite3-dev wget curl llvm libncurses5-dev libncursesw5-dev &&
-apt-get install -y git node software-properties-common &&
+apt-get install -y git node npm software-properties-common &&
 apt-get install -y apache2 libapache2-mod-wsgi &&
 apt-get install -y python2.7-dev python-pip &&
-ln -sf /usr/bin/python2.7 /usr/local/bin/python
+ln -sf /usr/bin/python2.7 /usr/local/bin/python &&
 npm -g install yuglify
 ```
 
@@ -43,8 +43,6 @@ Setup Apache and install neonion as service.
 ```
 groupadd www-neonion &&
 adduser www-data www-neonion &&
-chgrp -R www-neonion /var/www &&
-chmod -R 770 /var/www &&
 mkdir /var/www/neonion &&
 git clone https://github.com/FUB-HCC/neonion.git /var/www/neonion/neonion &&
 cd /var/www/neonion/neonion &&
@@ -54,6 +52,8 @@ python manage.py loaddata fixtures/* &&
 rm /etc/apache2/sites-enabled/000-default.conf &&
 wget https://gist.githubusercontent.com/abreitenfeld/494b6be08698cc1d2f2a/raw/b12dc49f6b39263adc441a85aac303aac5d17c85/neonion.conf -P /etc/apache2/sites-available/neonion.conf
 ln -s /etc/apache2/sites-available/neonion.conf /etc/apache2/sites-enabled/ &&
+chgrp -R www-neonion /var/www &&
+chmod -R 770 /var/www &&
 /etc/init.d/apache2 restart
 ```
 
