@@ -78,3 +78,13 @@ apt-get install -y elasticsearch &&
 update-rc.d elasticsearch defaults 95 10 &&
 /etc/init.d/elasticsearch start
 ```
+
+### Routing
+ [Source](https://bitsandslices.wordpress.com/2015/08/18/hands-on-with-linux-containers-and-lxd/)
+Get the IP of the neonion container ```lxc info neonion```
+
+```
+iptables -t nat -A PREROUTING -p tcp -i eth0 --dport 80 -j DNAT --to-destination 10.0.3.201:80
+iptables -A FORWARD -p tcp -d 10.0.3.201 --dport 80 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT
+iptables -t nat -A OUTPUT -p tcp -o lo --dport 80 -j DNAT --to-destination 10.0.3.201:80
+```
