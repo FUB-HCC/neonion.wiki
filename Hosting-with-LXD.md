@@ -64,10 +64,9 @@ cd /var/www/annotator-store &&
 pip install -e .[flask] &&
 cp annotator.cfg.example annotator.cfg &&
 wget https://gist.githubusercontent.com/abreitenfeld/2ebc3051002a5a344a92/raw/d645c975d394b5de330da8834ecdce2fd04f5102/annotator-store.conf -P /etc/apache2/sites-available/ &&
-ln -s /etc/apache2/sites-available/annotator-store.conf /etc/apache2/sites-enabled/ &&
-chgrp -R www-neonion /var/www &&
-chmod -R 770 /var/www &&
-/etc/init.d/apache2 restart
+chmod -R 775 /etc/init.d/ &&
+update-rc.d annotator-store defaults 95 10 &&
+/etc/init.d/annotator-store start
 ```
 
 Install Java 8 and ElasticSearch as service according to this [guide](https://www.elastic.co/guide/en/elasticsearch/reference/current/setup-service.html#setup-service).
