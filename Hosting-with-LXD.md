@@ -50,7 +50,7 @@ pip install -r requirements.txt &&
 python manage.py migrate &&
 python manage.py loaddata fixtures/* &&
 rm /etc/apache2/sites-enabled/000-default.conf &&
-wget https://gist.githubusercontent.com/abreitenfeld/494b6be08698cc1d2f2a/raw/b12dc49f6b39263adc441a85aac303aac5d17c85/neonion.conf -P /etc/apache2/sites-available/neonion.conf &&
+wget https://gist.githubusercontent.com/abreitenfeld/494b6be08698cc1d2f2a/raw/b12dc49f6b39263adc441a85aac303aac5d17c85/neonion.conf -P /etc/apache2/sites-available/ &&
 ln -s /etc/apache2/sites-available/neonion.conf /etc/apache2/sites-enabled/ &&
 chgrp -R www-neonion /var/www &&
 chmod -R 770 /var/www &&
@@ -62,9 +62,9 @@ Install [Annotator Store](https://github.com/openannotation/annotator-store.git)
 git clone https://github.com/openannotation/annotator-store.git /var/www/annotator-store &&
 cd /var/www/annotator-store &&
 pip install -e .[flask] &&
-wget https://gist.githubusercontent.com/abreitenfeld/3d253ab684ca49b29aa6/raw/c140e7e993f940a8476049c514adc3c1385a1778/annotator-store-wsgi.py -P /var/www/annotator-store/wsgi.py &&
+wget https://gist.githubusercontent.com/abreitenfeld/3d253ab684ca49b29aa6/raw/c140e7e993f940a8476049c514adc3c1385a1778/annotator-store-wsgi.py -P /var/www/annotator-store/ &&
 cp annotator.cfg.example annotator.cfg &&
-wget https://gist.githubusercontent.com/abreitenfeld/2ebc3051002a5a344a92/raw/64962d9dcbd1743e40746bb4269f31cc22fabf16/annotator-store.conf -P /etc/apache2/sites-available/annotator-store.conf &&
+wget https://gist.githubusercontent.com/abreitenfeld/2ebc3051002a5a344a92/raw/64962d9dcbd1743e40746bb4269f31cc22fabf16/annotator-store.conf -P /etc/apache2/sites-available/ &&
 ln -s /etc/apache2/sites-available/annotator-store.conf /etc/apache2/sites-enabled/ &&
 chgrp -R www-neonion /var/www &&
 chmod -R 770 /var/www &&
