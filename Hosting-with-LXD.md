@@ -64,7 +64,7 @@ cd /var/www/annotator-store &&
 pip install -e .[flask] &&
 wget https://gist.githubusercontent.com/abreitenfeld/3d253ab684ca49b29aa6/raw/c140e7e993f940a8476049c514adc3c1385a1778/annotator-store-wsgi.py -P /var/www/annotator-store/ &&
 cp annotator.cfg.example annotator.cfg &&
-wget https://gist.githubusercontent.com/abreitenfeld/2ebc3051002a5a344a92/raw/64962d9dcbd1743e40746bb4269f31cc22fabf16/annotator-store.conf -P /etc/apache2/sites-available/ &&
+wget https://gist.githubusercontent.com/abreitenfeld/2ebc3051002a5a344a92/raw/28db17b16d11051fd13c001bf16d18cf380fe3a6/annotator-store.conf -P /etc/apache2/sites-available/ &&
 ln -s /etc/apache2/sites-available/annotator-store.conf /etc/apache2/sites-enabled/ &&
 chgrp -R www-neonion /var/www &&
 chmod -R 770 /var/www &&
