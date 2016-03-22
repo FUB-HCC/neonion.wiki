@@ -38,7 +38,7 @@ ln -sf /usr/bin/python2.7 /usr/local/bin/python &&
 npm -g install yuglify
 ```
 
-Setup Apache and install neonion as service.
+Setup Apache and install neonion.
 
 ```
 groupadd www-neonion &&
@@ -57,18 +57,6 @@ chmod -R 770 /var/www &&
 /etc/init.d/apache2 restart
 ```
 
-Install [Annotator Store](https://github.com/openannotation/annotator-store.git) as services.
-```
-git clone https://github.com/FUB-HCC/annotator-store.git /var/www/annotator-store &&
-cd /var/www/annotator-store &&
-pip install -e .[flask] &&
-cp annotator.cfg.example annotator.cfg &&
-wget https://gist.githubusercontent.com/abreitenfeld/2ebc3051002a5a344a92/raw/d645c975d394b5de330da8834ecdce2fd04f5102/annotator-store.conf -P /etc/apache2/sites-available/ &&
-chmod -R 775 /etc/init.d/ &&
-update-rc.d annotator-store defaults 95 10 &&
-/etc/init.d/annotator-store start
-```
-
 Install Java 8 and ElasticSearch as service according to this [guide](https://www.elastic.co/guide/en/elasticsearch/reference/current/setup-service.html#setup-service).
 
 ```
@@ -80,7 +68,19 @@ echo "deb http://packages.elastic.co/elasticsearch/1.7/debian stable main" | sud
 apt-get update && 
 apt-get install -y elasticsearch &&
 update-rc.d elasticsearch defaults 95 10 &&
-/etc/init.d/elasticsearch start
+service elasticsearch start
+```
+
+Install [Annotator Store](https://github.com/openannotation/annotator-store.git) as services.
+```
+git clone https://github.com/FUB-HCC/annotator-store.git /var/www/annotator-store &&
+cd /var/www/annotator-store &&
+pip install -e .[flask] &&
+cp annotator.cfg.example annotator.cfg &&
+wget https://gist.githubusercontent.com/abreitenfeld/db745fc2b9dbb2f3b753/raw/70604a1df560a07dff3efec9512e14fb97526a9d/annotator-store -P /etc/init.d/ &&
+chmod 775 /etc/init.d/annotator-store &&
+update-rc.d annotator-store defaults 98 &&
+service annotator-store start
 ```
 
 ### Routing
