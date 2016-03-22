@@ -73,7 +73,7 @@ service elasticsearch start
 
 Install [Annotator Store](https://github.com/openannotation/annotator-store.git) as services.
 ```
-git clone https://github.com/FUB-HCC/annotator-store.git /var/www/annotator-store &&
+git clone https://github.com/openannotation/annotator-store.git /var/www/annotator-store &&
 cd /var/www/annotator-store &&
 pip install -e .[flask] &&
 cp annotator.cfg.example annotator.cfg &&
