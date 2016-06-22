@@ -64,23 +64,11 @@ add-apt-repository -y ppa:webupd8team/java &&
 apt-get update &&
 apt-get -y install oracle-java8-installer &&
 wget -qO - https://packages.elastic.co/GPG-KEY-elasticsearch | sudo apt-key add - &&
-echo "deb http://packages.elastic.co/elasticsearch/1.7/debian stable main" | sudo tee -a /etc/apt/sources.list.d/elasticsearch-1.7.list &&
+echo "deb http://packages.elastic.co/elasticsearch/2.x/debian stable main" | sudo tee -a /etc/apt/sources.list.d/elasticsearch-1.7.list &&
 apt-get update && 
 apt-get install -y elasticsearch &&
 update-rc.d elasticsearch defaults 95 10 &&
 service elasticsearch start
-```
-
-Install [Annotator Store](https://github.com/openannotation/annotator-store.git) as services.
-```
-git clone https://github.com/openannotation/annotator-store.git /var/www/annotator-store &&
-cd /var/www/annotator-store &&
-pip install -e .[flask] &&
-cp annotator.cfg.example annotator.cfg &&
-wget https://gist.githubusercontent.com/abreitenfeld/db745fc2b9dbb2f3b753/raw/70604a1df560a07dff3efec9512e14fb97526a9d/annotator-store -P /etc/init.d/ &&
-chmod 775 /etc/init.d/annotator-store &&
-update-rc.d annotator-store defaults 98 &&
-service annotator-store start
 ```
 
 ### Routing
