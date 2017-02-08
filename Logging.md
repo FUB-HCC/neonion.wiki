@@ -6,53 +6,46 @@ In **neonion/settings/default.py** change the value of `KIBANA_URL` from `'http:
 
 ### Configuration to enable logging
 ```
-#LOGGING_CONFIG 
-KIBANA_URL = 'http://127.0.0.1:5601'
-USER_LOGGING_ENABLED = True
-LOGGING = {
-    'version': 1,
-    'disable_existing_loggers': False,
-    'formatters': {
-        'simple': {
-            'format': '%(asctime)s %(message)s'
-        },
-    },
-    'handlers': {
-        'console': {
-            'level': 'INFO',
-            'class': 'logging.StreamHandler',
-            'formatter': 'simple'
-        },
-        'file': {
-            'level': 'DEBUG',
-            'class': 'logging.FileHandler',
-            'filename': '/srv/public/neonion.log',
-	    'formatter': 'simple'
-        },
-    },
-    'loggers': {
-        'django': {
-            'handlers': ['file'],
-            'propagate': True,
-	    'level':'INFO',
-        },
-        'django.request': {
-            'handlers': ['console'],
-            'level': 'ERROR',
-            'propagate': False,
-        },
-        'documents': {
-            'handlers': ['file'],
-            'level': 'DEBUG',
-        },
-        'accounts': {
-            'handlers': ['file'],
-            'level': 'DEBUG',
-        },
-        'store': {
-            'handlers': ['file'],
-            'level': 'DEBUG',
-        }
+input {
+  file {
+    start_position => "beginning"
+    path => [ "/web/neonion.imp.fu-berlin.de/neonion-dev/logs/*.log" ] 
+    type => "syslog"
+    codec => multiline {
+        pattern => "^%{TIMESTAMP_ISO8601} "
+        negate => true
+        what => "previous"
     }
+  }
+}
+
+filter{
+
+  grok {
+  	match => [ "message", "%{TIMESTAMP_ISO8601:timestamp} %{GREEDYDATA:logmessage}"]
+  }
+  if [type] == "syslog" {
+    grok {
+        add_tag => [ "groked" ]
+        match => ["message", ".*"]
+        remove_tag => ["_grokparsefailure"]
+    }
+  }
+
+  kv {
+	 source => "logmessage"
+	 field_split => ","
+	 value_split => "="
+  }
+}
+
+output {
+  if[type]=="syslog"{
+  	elasticsearch {
+      hosts => "127.0.01:9200"
+    } 	
+    
+  	stdout { codec => rubydebug}
+  }
 }
 ```
