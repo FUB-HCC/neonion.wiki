@@ -9,7 +9,7 @@ In **neonion/settings/default.py** change the value of `KIBANA_URL` from `'http:
 input {
   file {
     start_position => "beginning"
-    path => [ "/web/neonion.imp.fu-berlin.de/neonion-dev/logs/*.log" ] 
+    path => [ "/srv/public/neonion.log" ] 
     type => "syslog"
     codec => multiline {
         pattern => "^%{TIMESTAMP_ISO8601} "
